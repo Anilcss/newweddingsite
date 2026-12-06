@@ -1,0 +1,21 @@
+<div class="thread" aria-hidden="true"><i></i></div>
+<div class="bg bg2" aria-hidden="true"><svg class="wire" viewBox="0 0 100 22" aria-hidden="true"><path d="M0 3Q25 24 50 6T100 3M0 1Q30 14 55 12T100 9" fill="none" stroke="#a8782f" stroke-width=".35"></path></svg>
+<b class="bulb" style="left:5.00cqw;top:7.18cqw;animation-delay:-0.21s"></b><b class="bulb" style="left:55.00cqw;top:1.86cqw;animation-delay:-0.43s"></b><b class="bulb" style="left:14.00cqw;top:11.79cqw;animation-delay:-1.85s"></b><b class="bulb" style="left:64.00cqw;top:-2.13cqw;animation-delay:-1.66s"></b><b class="bulb" style="left:24.00cqw;top:13.95cqw;animation-delay:-1.61s"></b><b class="bulb" style="left:74.00cqw;top:-4.05cqw;animation-delay:-1.60s"></b><b class="bulb" style="left:34.00cqw;top:12.99cqw;animation-delay:-0.39s"></b><b class="bulb" style="left:84.00cqw;top:-3.33cqw;animation-delay:-0.62s"></b><b class="bulb" style="left:43.00cqw;top:9.46cqw;animation-delay:-1.25s"></b><b class="bulb" style="left:93.00cqw;top:-0.42cqw;animation-delay:-1.46s"></b></div>
+<h2>Our Story</h2>
+<p class="sub2">Moments we cherish</p>
+<svg class="orn" viewBox="0 0 120 12" aria-hidden="true"><path d="M2 6H46M74 6H118" stroke="#b08d4f" stroke-width=".7"></path><path d="M60 1L65 6L60 11L55 6Z" fill="none" stroke="#b08d4f" stroke-width=".9"></path><circle cx="60" cy="6" r="1.4" fill="#b08d4f"></circle><circle cx="50" cy="6" r="1" fill="#b08d4f"></circle><circle cx="70" cy="6" r="1" fill="#b08d4f"></circle></svg>
+<app-carousel label="Our Story" [items]="w.story">
+ <ng-template let-moment let-at="at" let-position="position">
+  <article class="card3 st" [attr.data-p]="position(at)" [attr.aria-hidden]="position(at) !== 0">
+   <div class="photo">
+    @if (moment.photo) {
+     <img [src]="moment.photo" [alt]="moment.caption" draggable="false" />
+    } @else {
+     <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="38" fill="none" stroke="#a8782f" stroke-width="1.2" stroke-dasharray="2 4"></circle><path d="M50 72C20 52 28 30 40 32C46 33 49 38 50 41C51 38 54 33 60 32C72 30 80 52 50 72Z" fill="#d0a4ab"></path></svg>
+     <span>Your photo here</span>
+    }
+   </div>
+   <p class="cap">{{ moment.caption }}</p>
+  </article>
+ </ng-template>
+</app-carousel>

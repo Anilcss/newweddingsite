@@ -1,0 +1,22 @@
+<div class="thread" aria-hidden="true"><i></i></div>
+<div class="bg bg1" aria-hidden="true"></div>
+<h2>Wedding Festivities</h2>
+<p class="sub2">Swipe to explore</p>
+<svg class="orn" viewBox="0 0 120 12" aria-hidden="true"><path d="M2 6H46M74 6H118" stroke="#b08d4f" stroke-width=".7"></path><path d="M60 1L65 6L60 11L55 6Z" fill="none" stroke="#b08d4f" stroke-width=".9"></path><circle cx="60" cy="6" r="1.4" fill="#b08d4f"></circle><circle cx="50" cy="6" r="1" fill="#b08d4f"></circle><circle cx="70" cy="6" r="1" fill="#b08d4f"></circle></svg>
+<app-carousel label="Wedding Festivities" [items]="w.events">
+ <ng-template let-event let-at="at" let-position="position">
+  <article class="card3 ev" [attr.data-p]="position(at)" [attr.aria-hidden]="position(at) !== 0">
+   <div class="art" [style.background]="'linear-gradient(160deg,' + event.from + ',' + event.to + ')'">
+    <span class="m1"><app-event-icon [name]="event.icon" /></span>
+    <span class="m2"><app-event-icon [name]="event.icon" /></span>
+    <span class="m3"><app-event-icon [name]="event.icon" /></span>
+   </div>
+   <div class="badge" [style.background]="'radial-gradient(#fff8ec 40%,' + event.from + ')'"><app-event-icon [name]="event.icon" /></div>
+   <h3>{{ event.name }}</h3>
+   <p class="dt">{{ event.date }}</p>
+   <p>{{ event.time }}</p>
+   <p>{{ event.venue }}</p>
+   <p class="wear"><i [style.background]="event.dot"></i>{{ event.dressCode }}</p>
+  </article>
+ </ng-template>
+</app-carousel>

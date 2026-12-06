@@ -1,0 +1,25 @@
+<div class="thread" aria-hidden="true"><i></i></div>
+<div class="bg bg0" aria-hidden="true"><svg class="wire" viewBox="0 0 100 22" aria-hidden="true"><path d="M0 3Q25 24 50 6T100 3M0 1Q30 14 55 12T100 9" fill="none" stroke="#a8782f" stroke-width=".35"></path></svg>
+<b class="bulb" style="left:5.00cqw;top:7.18cqw;animation-delay:-0.21s"></b><b class="bulb" style="left:55.00cqw;top:1.86cqw;animation-delay:-0.43s"></b><b class="bulb" style="left:14.00cqw;top:11.79cqw;animation-delay:-1.85s"></b><b class="bulb" style="left:64.00cqw;top:-2.13cqw;animation-delay:-1.66s"></b><b class="bulb" style="left:24.00cqw;top:13.95cqw;animation-delay:-1.61s"></b><b class="bulb" style="left:74.00cqw;top:-4.05cqw;animation-delay:-1.60s"></b><b class="bulb" style="left:34.00cqw;top:12.99cqw;animation-delay:-0.39s"></b><b class="bulb" style="left:84.00cqw;top:-3.33cqw;animation-delay:-0.62s"></b><b class="bulb" style="left:43.00cqw;top:9.46cqw;animation-delay:-1.25s"></b><b class="bulb" style="left:93.00cqw;top:-0.42cqw;animation-delay:-1.46s"></b></div>
+ <h2 class="head">Save the Date</h2>
+<p class="sub" id="hint">Pull the tassel</p>
+ <div id="paper" [attr.aria-hidden]="!unrolled()"><div class="in"><svg class="lotus" viewBox="0 0 60 40" aria-hidden="true"><path d="M30 3C23 12 23 24 30 34C37 24 37 12 30 3ZM30 34C18 33 12 24 13 12C23 15 29 24 30 34ZM30 34C42 33 48 24 47 12C37 15 31 24 30 34ZM30 34C18 39 8 33 4 23C16 22 25 27 30 34ZM30 34C42 39 52 33 56 23C44 22 35 27 30 34Z"></path></svg>
+<p class="h">Save the Date</p>
+<hr><p class="of">The Wedding Of</p>
+<p class="names">{{ w.bride }} &amp; {{ w.groom }}</p>
+<p class="date">{{ dateText }}</p>
+<p class="day">{{ weekday }}</p>
+<p class="time">{{ w.time }}</p>
+</div>
+</div>
+ <div class="rod top"></div>
+<div class="rod bot"><span class="seal">{{ w.initials[0] }}<small>&amp;</small>{{ w.initials[1] }}</span></div>
+ <button #tassel id="tassel" type="button" (pointerdown)="grab($event)" (pointermove)="pull($event)" (pointerup)="release($event)" (pointercancel)="release($event)" (click)="key($event)" aria-label="Pull the tassel to open the letter"><i></i><img alt="" src="tassel.webp"></button>
+ <div id="timer" role="timer" aria-label="Time left until the wedding">
+ @for (unit of countdown(); track unit.label) {
+  <span><b>{{ unit.value }}</b>{{ unit.label }}</span>
+ }
+</div>
+<a id="cal" target="_blank" rel="noopener" [href]="calendarUrl">Add to Calendar</a>
+ <button id="down" type="button" (click)="next.emit()" aria-label="See the wedding festivities">⌄</button>
+ <button id="again" type="button" (click)="invitation.replay()" aria-label="Replay from the beginning">↻</button>

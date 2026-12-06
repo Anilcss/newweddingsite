@@ -1,0 +1,20 @@
+<div class="thread" aria-hidden="true"><i></i></div>
+<div class="bg bg3" aria-hidden="true"></div>
+<h2>Location</h2>
+<p class="lsub">Tap the map to navigate</p>
+<svg class="orn" viewBox="0 0 120 12" aria-hidden="true"><path d="M2 6H46M74 6H118" stroke="#b08d4f" stroke-width=".7"></path><path d="M60 1L65 6L60 11L55 6Z" fill="none" stroke="#b08d4f" stroke-width=".9"></path><circle cx="60" cy="6" r="1.4" fill="#b08d4f"></circle><circle cx="50" cy="6" r="1" fill="#b08d4f"></circle><circle cx="70" cy="6" r="1" fill="#b08d4f"></circle></svg>
+<a class="map" target="_blank" rel="noopener" [href]="mapUrl" [attr.aria-label]="'Open ' + w.venue.name + ' in Google Maps'"><span class="mapart"><svg viewBox="14 0 236 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="300" height="220" fill="#f6ead8"></rect>
+<g fill="#dbe8cf"><rect x="168" y="18" width="116" height="76" rx="12"></rect><rect x="22" y="38" width="62" height="42" rx="9"></rect><rect x="190" y="160" width="80" height="40" rx="9"></rect></g>
+<g stroke="#e5d3b8" stroke-width="9" fill="none"><path d="M0 100H300M100 0V220M232 0V220M0 24L100 100"></path></g>
+<path d="M-5 168C50 146 100 190 160 172S240 128 305 140" stroke="#cfe0e6" stroke-width="15" fill="none"></path>
+<g fill="#7fa56b"><circle cx="182" cy="34" r="6"></circle><circle cx="270" cy="78" r="7"></circle><circle cx="263" cy="34" r="5"></circle><circle cx="40" cy="58" r="6"></circle><circle cx="62" cy="64" r="5"></circle></g>
+<path d="M188 84V64L194 56L200 64V70H208V60C208 48 236 48 236 60V70H244V64L250 56L256 64V84Z" fill="#eccfb4" stroke="#a8782f" stroke-width="1.2"></path>
+<path id="route" d="M28 196C60 190 66 132 108 122S178 124 222 92" stroke="#bf808b" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 8" fill="none"></path>
+<circle cx="28" cy="196" r="7" fill="#ac5361"></circle><circle class="ping" cx="222" cy="92" r="10" fill="none" stroke="#d0a4ab" stroke-width="2"></circle>
+<circle r="5" fill="#d9ad62" stroke="#ac5361" stroke-width="2"><animateMotion dur="3.5s" repeatCount="indefinite"><mpath href="#route"></mpath></animateMotion></circle>
+<g class="pin"><path d="M222 92C212 78 204 70 204 60A18 18 0 0 1 240 60C240 70 232 78 222 92Z" fill="#ac5361" stroke="#d9ad62" stroke-width="2"></path><circle cx="222" cy="60" r="6" fill="#f5dfa0"></circle></g>
+</svg>
+</span><span class="venue">{{ w.venue.name }}</span><span #address class="addr" id="addr">{{ w.venue.address }}</span></a>
+<div class="acts"><a class="go" target="_blank" rel="noopener" [href]="directionsUrl">Get Directions</a><button id="copy" type="button" (click)="copy()">Copy Address</button></div>
+<p id="copied" role="status">{{ status() }}</p>
